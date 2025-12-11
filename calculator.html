@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Zefan — Modern Web Experience</title>
+
+    <!-- Tailwind CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Custom Tailwind Config -->
+<script>
+tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      backgroundImage: {
+        'gradient-main':
+          'linear-gradient(135deg, #0f172a 0%, #1e293b 40%, #0a1120 100%)',
+
+        'pattern-dots':
+          'radial-gradient(#ffffff15 1px, transparent 1px)',
+      },
+      backgroundSize: {
+        'dots-size': '22px 22px',
+      }
+    }
+  }
+};
+
+</script>
+
+
+    <style>
+      input {
+    background-color: #ffffff !important;
+    color: #0f172a !important;
+}
+.calc-btn,
+#dot {
+    color: #0f172a !important;   /* teks hitam */
+    font-weight: 600;            /* biar lebih jelas */
+}
+
+
+
+        .bg-glow::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 20% 30%, #3b82f630, transparent 60%),
+                radial-gradient(circle at 80% 70%, #6366f130, transparent 60%);
+    z-index: -1;
+}
+        /* Smooth transition when toggling dark mode */
+        .transition-base {
+            transition: all 0.3s ease-in-out;
+        }
+    .mobile-menu {
+        transform-origin: top;
+        transform: scaleY(0);
+        transition: transform 0.3s ease;
+    }
+    .mobile-menu.animate-slide {
+        transform: scaleY(1);
+    }
+</style>
+</head>
+
+<body class="relative transition-base bg-gradient-main bg-pattern-dots bg-dots-size bg-black text-gray-100 min-h-screen">
+
+
+
+<!-- NAVBAR -->
+<nav class="bg-white/80 backdrop-blur shadow sticky top-0 z-20">
+  <div class="container mx-auto px-4 py-3 flex items-center justify-between">
+
+    <!-- Logo -->
+    <a href="index.html" class="text-xl font-bold tracking-wide hover:text-indigo-600 transition">
+      [zefan rafelito H.hutagaol]
+    </a>
+
+    <!-- Desktop Menu -->
+    <ul class="hidden md:flex gap-6 font-medium">
+      <li><a class="hover:text-indigo-600 transition" href="index.html">Beranda</a></li>
+      <li><a class="hover:text-indigo-600 transition" href="about.html">Tentang</a></li>
+      <li><a class="hover:text-indigo-600 transition" href="gallery.html">Galeri</a></li>
+      <li><a class="hover:text-indigo-600 transition" href="calculator.html">Kalkulator</a></li>
+      <li><a class="hover:text-indigo-600 transition" href="registration.html">Pendaftaran</a></li>
+    </ul>
+
+    <!-- Hamburger Button (Mobile Only) -->
+    <button class="menu-btn md:hidden text-gray-900 dark:text-gray-100">
+      <!-- Icon -->
+      <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8" fill="none" 
+           viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" 
+              d="M4 6h16M4 12h16M4 18h16" />
+      </svg>
+    </button>
+
+  </div>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu hidden bg-black/90 dark:bg-gray-900/90 backdrop-blur shadow-md">
+    <ul class="flex flex-col text-center py-4 space-y-3 font-medium">
+      <li><a class="hover:text-indigo-600 transition" href="index.html">Beranda</a></li>
+      <li><a class="hover:text-indigo-600 transition" href="about.html">Tentang</a></li>
+      <li><a class="hover:text-indigo-600 transition" href="gallery.html">Galeri</a></li>
+      <li><a class="hover:text-indigo-600 transition" href="calculator.html">Kalkulator</a></li>
+      <li><a class="hover:text-indigo-600 transition" href="registration.html">Pendaftaran</a></li>
+    </ul>
+  </div>
+</nav>
+
+  <main class="container mx-auto px-6 py-16">
+    <h1 class="text-3xl font-extrabold text-center text-blue-800 mb-8">Kalkulator Sederhana</h1>
+
+    <div class="max-w-md mx-auto bg-white p-6 rounded-2xl shadow-xl">
+      <input id="display" class="w-full mb-4 p-3 rounded-lg bg-slate-50 text-right text-2xl font-mono" readonly>
+
+      <div class="grid grid-cols-4 gap-3 mb-3">
+        <button class="calc-btn p-3 rounded-lg bg-slate-100" data-val="7">7</button>
+        <button class="calc-btn p-3 rounded-lg bg-slate-100" data-val="8">8</button>
+        <button class="calc-btn p-3 rounded-lg bg-slate-100" data-val="9">9</button>
+        <button class="op-btn p-3 rounded-lg bg-indigo-50 text-indigo-600" data-op="/">÷</button>
+
+        <button class="calc-btn p-3 rounded-lg bg-slate-100" data-val="4">4</button>
+        <button class="calc-btn p-3 rounded-lg bg-slate-100" data-val="5">5</button>
+        <button class="calc-btn p-3 rounded-lg bg-slate-100" data-val="6">6</button>
+        <button class="op-btn p-3 rounded-lg bg-indigo-50 text-indigo-600" data-op="*">×</button>
+
+        <button class="calc-btn p-3 rounded-lg bg-slate-100" data-val="1">1</button>
+        <button class="calc-btn p-3 rounded-lg bg-slate-100" data-val="2">2</button>
+        <button class="calc-btn p-3 rounded-lg bg-slate-100" data-val="3">3</button>
+        <button class="op-btn p-3 rounded-lg bg-indigo-50 text-indigo-600" data-op="-">−</button>
+
+        <button class="calc-btn p-3 rounded-lg bg-slate-100 col-span-2" data-val="0">0</button>
+        <button id="dot" class="p-3 rounded-lg bg-slate-100" data-val=".">.</button>
+        <button class="op-btn p-3 rounded-lg bg-indigo-50 text-indigo-600" data-op="+">+</button>
+      </div>
+
+      <div class="flex gap-3">
+        <button id="clear" class="flex-1 p-3 rounded-lg bg-red-50 text-red-600">C</button>
+        <button id="equals" class="flex-1 p-3 rounded-lg bg-indigo-600 text-white">=</button>
+      </div>
+    </div>
+  </main>
+
+  <footer class="bg-white py-6 shadow-inner mt-12">
+    <div class="container mx-auto px-4 text-center text-sm text-slate-600">© <span id="year-calc"></span> Zefan — All rights reserved</div>
+  </footer>
+
+  <script src="scripts.js"></script>
+  <script>
+    // Kalkulator — JS murni
+    (function(){
+      const display = document.getElementById('display');
+      let current = '';
+      function update(){ display.value = current || '0'; }
+
+      document.querySelectorAll('.calc-btn').forEach(b => {
+        b.addEventListener('click', () => {
+          const v = b.getAttribute('data-val');
+          if(v === '.' && current.slice(-1) === '.') return;
+          current += v;
+          update();
+        });
+      });
+
+      document.querySelectorAll('.op-btn').forEach(b => {
+        b.addEventListener('click', () => {
+          const op = b.getAttribute('data-op');
+          if(!current) return;
+          const last = current.slice(-1);
+          if('+-*/'.includes(last)) {
+            current = current.slice(0,-1) + op;
+          } else {
+            current += op;
+          }
+          update();
+        });
+      });
+
+      document.getElementById('clear').addEventListener('click', () => { current = ''; update(); });
+      document.getElementById('equals').addEventListener('click', () => {
+        try {
+          if(!/^[0-9+\-*/.() ]+$/.test(current)) { alert('Ekspresi tidak valid'); return; }
+          const result = Function('"use strict";return (' + current + ')')();
+          current = String(result);
+          update();
+        } catch (e) { alert('Terjadi kesalahan pada perhitungan'); }
+      });
+    })();
+    const menuBtn = document.querySelector('.menu-btn');
+const mobileMenu = document.querySelector('.mobile-menu');
+
+menuBtn.addEventListener('click', () => {
+    // Toggle hidden
+    mobileMenu.classList.toggle('hidden');
+
+    // Timeout kecil untuk memastikan animasi scale bekerja
+    setTimeout(() => {
+        mobileMenu.classList.toggle('animate-slide');
+    }, 10);
+});
+    
+  </script>
+</body>
+</html>
+<!doctype html>
+<html lang="id">

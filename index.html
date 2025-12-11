@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Zefan — Modern Web Experience</title>
+
+    <!-- Tailwind CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Custom Tailwind Config -->
+<script>
+tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      backgroundImage: {
+        'gradient-main':
+          'linear-gradient(135deg, #0f172a 0%, #1e293b 40%, #0a1120 100%)',
+
+        'pattern-dots':
+          'radial-gradient(#ffffff15 1px, transparent 1px)',
+      },
+      backgroundSize: {
+        'dots-size': '22px 22px',
+      }
+    }
+  }
+};
+</script>
+
+
+    <style>
+
+        .bg-glow::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 20% 30%, #3b82f630, transparent 60%),
+                radial-gradient(circle at 80% 70%, #6366f130, transparent 60%);
+    z-index: -1;
+}
+        /* Smooth transition when toggling dark mode */
+        .transition-base {
+            transition: all 0.3s ease-in-out;
+        }
+    .mobile-menu {
+        transform-origin: top;
+        transform: scaleY(0);
+        transition: transform 0.3s ease;
+    }
+    .mobile-menu.animate-slide {
+        transform: scaleY(1);
+    }
+</style>
+</head>
+
+<body class="relative transition-base bg-gradient-main bg-pattern-dots bg-dots-size bg-black text-gray-100 min-h-screen">
+
+
+
+<!-- NAVBAR -->
+<nav class="bg-white/80 backdrop-blur shadow sticky top-0 z-20">
+  <div class="container mx-auto px-4 py-3 flex items-center justify-between">
+
+    <!-- Logo -->
+    <a href="index.html" class="text-xl font-bold tracking-wide hover:text-indigo-600 transition">
+      [zefan rafelito H.hutagaol]
+    </a>
+
+    <!-- Desktop Menu -->
+    <ul class="hidden md:flex gap-6 font-medium">
+      <li><a class="hover:text-indigo-600 transition" href="index.html">Beranda</a></li>
+      <li><a class="hover:text-indigo-600 transition" href="about.html">Tentang</a></li>
+      <li><a class="hover:text-indigo-600 transition" href="gallery.html">Galeri</a></li>
+      <li><a class="hover:text-indigo-600 transition" href="calculator.html">Kalkulator</a></li>
+      <li><a class="hover:text-indigo-600 transition" href="registration.html">Pendaftaran</a></li>
+    </ul>
+
+    <!-- Hamburger Button (Mobile Only) -->
+    <button class="menu-btn md:hidden text-gray-900 dark:text-gray-100">
+      <!-- Icon -->
+      <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8" fill="none" 
+           viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" 
+              d="M4 6h16M4 12h16M4 18h16" />
+      </svg>
+    </button>
+
+  </div>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu hidden bg-black/90 dark:bg-gray-900/90 backdrop-blur shadow-md">
+    <ul class="flex flex-col text-center py-4 space-y-3 font-medium">
+      <li><a class="hover:text-indigo-600 transition" href="index.html">Beranda</a></li>
+      <li><a class="hover:text-indigo-600 transition" href="about.html">Tentang</a></li>
+      <li><a class="hover:text-indigo-600 transition" href="gallery.html">Galeri</a></li>
+      <li><a class="hover:text-indigo-600 transition" href="calculator.html">Kalkulator</a></li>
+      <li><a class="hover:text-indigo-600 transition" href="registration.html">Pendaftaran</a></li>
+    </ul>
+  </div>
+</nav>
+
+
+
+    <!-- HERO SECTION -->
+    <section class="pt-32 pb-20 max-w-6xl mx-auto text-center px-6">
+        <h2 class="text-4xl font-bold text-blue-800 mb-4">Halo! Saya zefan rafelito H.hutagaol</h2>
+        <p class="text-lg text-blue-800 dark:text-gray-300 max-w-2xl mx-auto">
+           Saya adalah seorang mahasiswa Fakultas teknologi informasi dan saya membangun web developer dan designer yang bersemangat menciptakan pengalaman web modern yang cepat, responsif, dan menarik secara visual.
+        </p>
+
+        <button class="mt-6 px-6 py-3 bg-indigo-600 hover:bg-indigo-700 rounded-xl text-white shadow-lg transition-base">
+            Explore More
+        </button>
+    </section>
+
+
+    <!-- FEATURE SECTION -->
+    <section class="max-w-6xl mx-auto grid md:grid-cols-3 gap-8 px-6 pb-20">
+
+        <div class="p-6 rounded-2xl backdrop-blur-xl bg-white/20 dark:bg-white/10 shadow-lg">
+            <h3 class="text-xl font-semibold text-blue-800 mb-2">⚡ Fast Development</h3>
+            <p class="text-blue-800 dark:text-gray-400">
+                Mengutamakan performa tinggi dan arsitektur yang efisien.
+            </p>
+        </div>
+
+        <div class="p-6 rounded-2xl backdrop-blur-xl bg-white/20 dark:bg-white/10 shadow-lg">
+            <h3 class="text-xl font-semibold text-blue-800 mb-2">🎨 UI Modern</h3>
+            <p class="text-blue-800 dark:text-gray-400">
+                Desain antarmuka yang bersih, modern, dan konsisten.
+            </p>
+        </div>
+
+        <div class="p-6 rounded-2xl backdrop-blur-xl bg-white/20 dark:bg-white/10 shadow-lg">
+            <h3 class="text-xl font-semibold text-blue-800 mb-2">📱 Responsive</h3>
+            <p class="text-blue-800 dark:text-gray-400">
+                Tampilan fleksibel di semua perangkat.
+            </p>
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer class="text-center p-6 text-gray-300 dark:text-gray-400">
+        © <span id="year"></span> Zefan — All rights reserved.
+    </footer>
+
+
+    <!-- SCRIPT -->
+    <script>
+// Toggle mobile menu
+document.querySelectorAll('.menu-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const mobile = document.querySelector('.mobile-menu');
+    if (mobile) {
+      mobile.classList.toggle('hidden');
+      mobile.classList.toggle('animate-slide');
+    }
+  });
+});
+
+// Slide animation class
+const style = document.createElement('style');
+style.textContent = `
+  .animate-slide {
+    transform: scaleY(1) !important;
+  }
+`;
+document.head.appendChild(style);
+
+
+    </script>
+
+</body>
+</html>

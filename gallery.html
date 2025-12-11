@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Zefan — Modern Web Experience</title>
+
+    <!-- Tailwind CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Custom Tailwind Config -->
+<script>
+tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      backgroundImage: {
+        'gradient-main':
+          'linear-gradient(135deg, #0f172a 0%, #1e293b 40%, #0a1120 100%)',
+
+        'pattern-dots':
+          'radial-gradient(#ffffff15 1px, transparent 1px)',
+      },
+      backgroundSize: {
+        'dots-size': '22px 22px',
+      }
+    }
+  }
+};
+</script>
+
+
+    <style>
+
+        .bg-glow::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 20% 30%, #3b82f630, transparent 60%),
+                radial-gradient(circle at 80% 70%, #6366f130, transparent 60%);
+    z-index: -1;
+}
+        /* Smooth transition when toggling dark mode */
+        .transition-base {
+            transition: all 0.3s ease-in-out;
+        }
+    .mobile-menu {
+        transform-origin: top;
+        transform: scaleY(0);
+        transition: transform 0.3s ease;
+    }
+    .mobile-menu.animate-slide {
+        transform: scaleY(1);
+    }
+</style>
+</head>
+
+<body class="relative transition-base bg-gradient-main bg-pattern-dots bg-dots-size bg-black text-gray-100 min-h-screen">
+
+
+
+<!-- NAVBAR -->
+<nav class="bg-white/80 backdrop-blur shadow sticky top-0 z-20">
+  <div class="container mx-auto px-4 py-3 flex items-center justify-between">
+
+    <!-- Logo -->
+    <a href="index.html" class="text-xl font-bold tracking-wide hover:text-indigo-600 transition">
+      [zefan rafelito H.hutagaol]
+    </a>
+
+    <!-- Desktop Menu -->
+    <ul class="hidden md:flex gap-6 font-medium">
+      <li><a class="hover:text-indigo-600 transition" href="index.html">Beranda</a></li>
+      <li><a class="hover:text-indigo-600 transition" href="about.html">Tentang</a></li>
+      <li><a class="hover:text-indigo-600 transition" href="gallery.html">Galeri</a></li>
+      <li><a class="hover:text-indigo-600 transition" href="calculator.html">Kalkulator</a></li>
+      <li><a class="hover:text-indigo-600 transition" href="registration.html">Pendaftaran</a></li>
+    </ul>
+
+    <!-- Hamburger Button (Mobile Only) -->
+    <button class="menu-btn md:hidden text-gray-900 dark:text-gray-100">
+      <!-- Icon -->
+      <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8" fill="none" 
+           viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" 
+              d="M4 6h16M4 12h16M4 18h16" />
+      </svg>
+    </button>
+
+  </div>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu hidden bg-black/90 dark:bg-gray-900/90 backdrop-blur shadow-md">
+    <ul class="flex flex-col text-center py-4 space-y-3 font-medium">
+      <li><a class="hover:text-indigo-600 transition" href="index.html">Beranda</a></li>
+      <li><a class="hover:text-indigo-600 transition" href="about.html">Tentang</a></li>
+      <li><a class="hover:text-indigo-600 transition" href="gallery.html">Galeri</a></li>
+      <li><a class="hover:text-indigo-600 transition" href="calculator.html">Kalkulator</a></li>
+      <li><a class="hover:text-indigo-600 transition" href="registration.html">Pendaftaran</a></li>
+    </ul>
+  </div>
+</nav>
+
+  <main class="container mx-auto px-6 py-12">
+    <h1 class="text-3xl font-extrabold text-center text-blue-800 mb-6">Portofolio</h1>
+    <p class="text-center text-slate-600 max-w-2xl mx-auto mb-8">GAMBAR PROYEK DAN DESKRIPSI.</p>
+
+    <div class="grid sm:grid-cols-2 md:grid-cols-3 gap-6">
+
+  <!-- PROYEK 1 -->
+  <div class="bg-white rounded-2xl overflow-hidden shadow hover:shadow-2xl transition group">
+    <button class="w-full text-left" onclick="openModal('proyek 1.jpeg', 'Proyek 1', 'Tampilan dashboard minimalis dengan visualisasi data yang bersih untuk aplikasi analitik.')">
+      <img src="proyek 1.jpeg" alt="Proyek 1" 
+           class="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300">
+      <div class="p-4">
+        <h3 class="font-semibold text-blue-800">Proyek 1</h3>
+        <p class="text-sm text-slate-600 mt-1">Tampilan dashboard minimalis dengan visualisasi data yang bersih untuk aplikasi analitik.</p>
+      </div>
+    </button>
+  </div>
+
+  <!-- PROYEK 2 -->
+  <div class="bg-white rounded-2xl overflow-hidden shadow hover:shadow-2xl transition group">
+    <button class="w-full text-left" onclick="openModal('proyek 2.jpeg', 'Proyek 2', 'Landing page profesional untuk promosi produk digital.')">
+      <img src="proyek 2.jpeg" alt="Proyek 2" 
+           class="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300">
+      <div class="p-4">
+        <h3 class="font-semibold text-blue-800">Proyek 2</h3>
+        <p class="text-sm text-slate-600 mt-1">Landing page profesional untuk promosi produk digital.</p>
+      </div>
+    </button>
+  </div>
+
+  <!-- PROYEK 3 -->
+  <div class="bg-white rounded-2xl overflow-hidden shadow hover:shadow-2xl transition group">
+    <button class="w-full text-left" onclick="openModal('proyek 3.jpeg', 'Proyek 3', 'Ilustrasi proses coding aplikasi web dengan tampilan workspace yang clean.')">
+      <img src="proyek 3.jpeg" alt="Proyek 3" 
+           class="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300">
+      <div class="p-4">
+        <h3 class="font-semibold text-blue-800">Proyek 3</h3>
+        <p class="text-sm text-slate-600 mt-1">Ilustrasi proses coding aplikasi web dengan tampilan clean workspace.</p>
+      </div>
+    </button>
+  </div>
+
+  <!-- PROYEK 4 -->
+  <div class="bg-white rounded-2xl overflow-hidden shadow hover:shadow-2xl transition group">
+    <button class="w-full text-left" onclick="openModal('proyek 4.jpeg', 'Proyek 4', 'Situs portofolio personal bertema gelap dan elegan.')">
+      <img src="proyek 4.jpeg" alt="Proyek 4" 
+           class="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300">
+      <div class="p-4">
+        <h3 class="font-semibold text-blue-800">Proyek 4</h3>
+        <p class="text-sm text-slate-600 mt-1">Situs portofolio personal bertema gelap dan elegan.</p>
+      </div>
+    </button>
+  </div>
+
+  <!-- PROYEK 5 -->
+  <div class="bg-white rounded-2xl overflow-hidden shadow hover:shadow-2xl transition group">
+    <button class="w-full text-left" onclick="openModal('proyek 5.jpeg', 'Proyek 5', 'Desain ilustrasi kreatif untuk branding dan identitas visual.')">
+      <img src="proyek 5.jpeg" alt="Proyek 5" 
+           class="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300">
+      <div class="p-4">
+        <h3 class="font-semibold text-blue-800">Proyek 5</h3>
+        <p class="text-sm text-slate-600 mt-1">Desain ilustrasi kreatif untuk branding dan identitas visual.</p>
+      </div>
+    </button>
+  </div>
+
+  <!-- PROYEK 6 -->
+  <div class="bg-white rounded-2xl overflow-hidden shadow hover:shadow-2xl transition group">
+    <button class="w-full text-left" onclick="openModal('proyek 6.jpeg', 'Proyek 6', 'Halaman toko online dengan layout rapi dan UX terbaik.')">
+      <img src="proyek 6.jpeg" alt="Proyek 6" 
+           class="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300">
+      <div class="p-4">
+        <h3 class="font-semibold text-blue-800">Proyek 6</h3>
+        <p class="text-sm text-slate-600 mt-1">Halaman toko online dengan layout rapi dan fokus pada pengalaman pembelian.</p>
+      </div>
+    </button>
+  </div>
+
+  <!-- PROYEK 7 -->
+  <div class="bg-white rounded-2xl overflow-hidden shadow hover:shadow-2xl transition group">
+    <button class="w-full text-left" onclick="openModal('proyek 7.jpeg', 'Proyek 7', 'Setup ruang kerja untuk pengembangan front-end.')">
+      <img src="proyek 7.jpeg" alt="Proyek 7" 
+           class="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300">
+      <div class="p-4">
+        <h3 class="font-semibold text-blue-800">Proyek 7</h3>
+        <p class="text-sm  text-slate-600 mt-1">Ruang kerja pengembang dengan setup kreatif untuk proyek front-end.</p>
+      </div>
+    </button>
+  </div>
+
+  <!-- PROYEK 8 -->
+  <div class="bg-white rounded-2xl overflow-hidden shadow hover:shadow-2xl transition group">
+    <button class="w-full text-left" onclick="openModal('proyek 8.jpeg', 'Proyek 8', 'Dashboard aplikasi web dengan desain light mode profesional.')">
+      <img src="proyek 8.jpeg" alt="Proyek 8" 
+           class="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300">
+      <div class="p-4">
+        <h3 class="font-semibold text-blue-800">Proyek 8</h3>
+        <p class="text-sm text-slate-600 mt-1">Dashboard aplikasi web dengan desain light mode profesional.</p>
+      </div>
+    </button>
+  </div>
+
+  <!-- PROYEK 9 -->
+  <div class="bg-white rounded-2xl overflow-hidden shadow hover:shadow-2xl transition group">
+    <button class="w-full text-left" onclick="openModal('proyek 9.jpeg', 'Proyek 9', 'Pembuatan wireframe awal untuk aplikasi.')">
+      <img src="proyek 9.jpeg" alt="Proyek 9" 
+           class="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300">
+      <div class="p-4">
+        <h3 class="font-semibold text-blue-800">Proyek 9</h3>
+        <p class="text-sm text-slate-600 mt-1">Proses pembuatan wireframe awal untuk desain aplikasi.</p>
+      </div>
+    </button>
+  </div>
+
+</div>
+
+  </main>
+
+  <!-- Modal -->
+  <div id="modal" class="fixed inset-0 hidden items-center justify-center z-50 bg-black/60 p-4">
+    <div class="bg-white rounded-lg overflow-hidden max-w-3xl w-full shadow-xl">
+      <div class="p-4 flex justify-between items-start">
+        <div>
+          <h3 id="modalTitle" class="text-lg font-semibold"></h3>
+          <p id="modalDesc" class="text-slate-600 text-sm"></p>
+        </div>
+        <button onclick="closeModal()" class="text-slate-600 text-2xl">&times;</button>
+      </div>
+      <img id="modalImg" src="" alt="" class="w-full h-96 object-cover">
+    </div>
+  </div>
+
+  <footer class="bg-white py-6 shadow-inner mt-12">
+    <div class="container mx-auto px-4 text-center text-sm text-slate-600">© <span id="year-gal"></span> Zefan — All rights reserved</div>
+  </footer>
+
+  <script src="scripts.js"></script>
+  <!-- SCRIPT -->
+
+    <script>
+document.querySelectorAll('.menu-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const mobile = document.querySelector('.mobile-menu');
+    if (mobile) {
+      mobile.classList.toggle('hidden');
+      mobile.classList.toggle('animate-slide');
+    }
+  });
+});
+
+// Slide animation class
+const style = document.createElement('style');
+style.textContent = `
+  .animate-slide {
+    transform: scaleY(1) !important;
+  }
+`;
+document.head.appendChild(style);
+
+    function openModal(src, title, desc) {
+      document.getElementById('modalImg').src = src;
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalDesc').textContent = desc;
+      document.getElementById('modal').classList.remove('hidden');
+      document.getElementById('modal').classList.add('flex');
+    }
+    function closeModal() {
+      document.getElementById('modal').classList.add('hidden');
+      document.getElementById('modal').classList.remove('flex');
+      document.getElementById('modalImg').src = '';
+    }
+  </script>
+</body>
+</html>
